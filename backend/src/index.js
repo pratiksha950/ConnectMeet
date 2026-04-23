@@ -5,7 +5,7 @@ import mongoose from "mongoose";
 import cors from "cors";
 import connectDB from "./db.js";
 import dotenv from "dotenv"
-import connectToSocket from "./controllers/socketManager.js";
+import {connectToSocket} from "./controllers/socketManager.js";
 import userRouter from "./router/users.router.js";
 import crypto from "crypto";
 
