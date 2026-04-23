@@ -6,6 +6,8 @@ import cors from "cors";
 import connectDB from "./db.js";
 import dotenv from "dotenv"
 import connectToSocket from "./controllers/socketManager.js";
+import userRouter from "./router/users.router.js";
+import crypto from "crypto";
 
 
 const PORT = process.env.PORT || 8000;
@@ -25,6 +27,8 @@ app.use(cors());
 app.get("/", (req, res) => {
   res.send("Hello World!");
 });
+
+app.use("/api/v1/users", userRouter);
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
