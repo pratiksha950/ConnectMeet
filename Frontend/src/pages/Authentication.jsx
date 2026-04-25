@@ -1,14 +1,12 @@
 import React, { useState, useContext } from "react";
-import {
-  Avatar,
-  Button,
-  CssBaseline,
-  TextField,
-  Paper,
-  Box,
-  Grid,
-  Snackbar
-} from "@mui/material";
+import Avatar from "@mui/material/Avatar";
+import Button from "@mui/material/Button";
+import CssBaseline from "@mui/material/CssBaseline";
+import TextField from "@mui/material/TextField";
+import Paper from "@mui/material/Paper";
+import Box from "@mui/material/Box";
+import Grid from "@mui/material/Grid";
+import Snackbar from "@mui/material/Snackbar";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { AuthContext } from "../contexts/AuthContext";
@@ -55,10 +53,7 @@ function Authentication() {
 
         {/* Left Image */}
         <Grid
-          item
-          xs={false}
-          sm={4}
-          md={7}
+          size={{ xs: 12, sm: 4, md: 7 }}
           sx={{
             backgroundImage: `url(${logo3})`,
             backgroundRepeat: "no-repeat",
@@ -68,7 +63,11 @@ function Authentication() {
         />
 
         {/* Right Form */}
-        <Grid item xs={12} sm={8} md={5} component={Paper} elevation={6}>
+        <Grid
+          size={{ xs: 12, sm: 8, md: 5 }}
+          component={Paper}
+          elevation={6}
+        >
           <Box
             sx={{
               my: 8,
@@ -76,6 +75,8 @@ function Authentication() {
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
+              height: "100%",
+              justifyContent: "center",
             }}
           >
             <Avatar sx={{ m: 1, bgcolor: "secondary.main" }}>

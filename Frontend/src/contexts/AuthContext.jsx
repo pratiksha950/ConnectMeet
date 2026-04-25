@@ -3,23 +3,22 @@ import httpStatus from "http-status";
 import { createContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-// ✅ Backend base URL
-const server = "http://localhost:8080";
 
-// ✅ Axios instance
+const server = "http://localhost:8000";
+
+
 const client = axios.create({
   baseURL: `${server}/api/v1/users`,
 });
 
-// ✅ Context create
+
 export const AuthContext = createContext({});
 
-// ✅ Provider
+
 export const AuthProvider = ({ children }) => {
   const [userData, setUserData] = useState(null);
   const router = useNavigate();
 
-  // 🔐 Register
   const handleRegister = async (name, username, password) => {
     try {
       const request = await client.post("/register", {
@@ -36,7 +35,7 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  // 🔐 Login
+
   const handleLogin = async (username, password) => {
     try {
       const request = await client.post("/login", {
@@ -48,7 +47,7 @@ export const AuthProvider = ({ children }) => {
         localStorage.setItem("token", request.data.token);
         setUserData(request.data.user);
 
-        // ✅ redirect after login
+        
         router("/home");
       }
     } catch (err) {
@@ -56,7 +55,7 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  // 📜 Get history
+
   const getHistoryOfUser = async () => {
     try {
       const request = await client.get("/get_all_activity", {
@@ -71,7 +70,7 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  // ➕ Add history
+
   const addToUserHistory = async (meetingCode) => {
     try {
       const request = await client.post("/add_to_activity", {
@@ -85,7 +84,7 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  // 📦 Context data
+
   const data = {
     userData,
     setUserData,
