@@ -1,6 +1,8 @@
 import "../main.css";
 import { Link, useNavigate } from "react-router-dom";
 import logo3 from "../assets/logo3.png"
+import Footer from "../components/Footer";
+import Navbar from "../components/Navbar";
 
 export default function LandingPage() {
   const router = useNavigate();
@@ -8,21 +10,8 @@ export default function LandingPage() {
   return (
     <div className="landingPage">
 
-      {/* NAVBAR */}
-      <nav className="navbar">
-        <div className="navLeft">
-          <div className="logoIcon"></div>
-          <h2>Nexus</h2>
-        </div>
-
-        <div className="navRight">
-          <p onClick={() => router("/aljk23")}>Join as Guest</p>
-          <p onClick={() => router("/auth")}>Register</p>
-          <button onClick={() => router("/auth")} className="loginBtn">
-            Login
-          </button>
-        </div>
-      </nav>
+     <Navbar />
+      
 
       {/* HERO SECTION */}
       <div className="hero">
@@ -61,9 +50,6 @@ export default function LandingPage() {
             </button>
           </div>
 
-          <div className="trusted">
-            Trusted by thousands of users worldwide
-          </div>
         </div>
 
         <div className="heroRight">
@@ -74,17 +60,8 @@ export default function LandingPage() {
 
       </div>
 
-      <div className="devices">
-        <p>WORKS ON ALL YOUR DEVICES</p>
-        <div className="deviceList">
-          <span>🍎 iOS</span>
-          <span>🤖 Android</span>
-          <span>🪟 Windows</span>
-          <span>💻 macOS</span>
-          <span>🌐 Web</span>
-        </div>
-      </div>
-
+      
+    <Footer />
     </div>
   );
 }
