@@ -1,17 +1,21 @@
 import React, { useState, useContext } from "react";
-import Avatar from "@mui/material/Avatar";
-import Button from "@mui/material/Button";
-import CssBaseline from "@mui/material/CssBaseline";
-import TextField from "@mui/material/TextField";
-import Paper from "@mui/material/Paper";
-import Box from "@mui/material/Box";
-import Grid from "@mui/material/Grid";
-import Snackbar from "@mui/material/Snackbar";
+import {
+  Avatar,
+  Button,
+  CssBaseline,
+  TextField,
+  Paper,
+  Box,
+  Grid,
+  Snackbar,
+  Typography
+} from "@mui/material";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { AuthContext } from "../contexts/AuthContext";
 import logo3 from "../assets/logo3.png";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
 const defaultTheme = createTheme();
 
@@ -42,120 +46,188 @@ function Authentication() {
         setFormState(0);
       }
     } catch (err) {
-      console.log(err);
       setError(err?.response?.data?.message || "Something went wrong");
     }
   };
 
   return (
     <>
-    <Navbar />
-    <ThemeProvider theme={defaultTheme}>
-      <Grid container component="main" sx={{ height: "100vh" }}>
-        <CssBaseline />
-
-        {/* Left Image */}
+      
+      <div className="page">
+ <Navbar />
+      <ThemeProvider theme={defaultTheme}>
+       
         <Grid
-          size={{ xs: 12, sm: 4, md: 7 }}
+          container
+          component="main"
           sx={{
-            backgroundImage: `url(${logo3})`,
-            backgroundRepeat: "no-repeat",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
+            minHeight: "100vh",
+            backgroundColor: "#f3f4f6",
+            justifyContent: "center",
+            alignItems: "center",
+            p: 2
           }}
-        />
-
-        {/* Right Form */}
-        <Grid
-          size={{ xs: 12, sm: 8, md: 5 }}
-          component={Paper}
-          elevation={6}
         >
-          <Box
+          <CssBaseline />
+
+          
+          <Grid
+            container
+            component={Paper}
+            elevation={6}
             sx={{
-              my: 8,
-              mx: 4,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              height: "100%",
-              justifyContent: "center",
+              maxWidth: 900,
+              borderRadius: 3,
+              overflow: "hidden",
+              minHeight: 500
             }}
           >
-            <Avatar sx={{ m: 1, bgcolor: "secondary.main" }}>
-              <LockOutlinedIcon />
-            </Avatar>
-
-            {/* Toggle Buttons */}
-            <Box sx={{ display: "flex", gap: 2 }}>
-              <Button
-                variant={formState === 0 ? "contained" : "outlined"}
-                onClick={() => setFormState(0)}
+          
+            <Grid item xs={12} md={6}>
+              <Box
+                sx={{
+                  display: { xs: "none", md: "flex" },
+                  justifyContent: "center",
+                  alignItems: "center",
+                  height: "100%",
+                  p: 2
+                }}
               >
-                Sign In
-              </Button>
-
-              <Button
-                variant={formState === 1 ? "contained" : "outlined"}
-                onClick={() => setFormState(1)}
-              >
-                Sign Up
-              </Button>
-            </Box>
-
-            <Box sx={{ mt: 1, width: "100%" }}>
-              {formState === 1 && (
-                <TextField
-                  margin="normal"
-                  required
-                  fullWidth
-                  label="Full Name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
+                <img
+                  src={logo3}
+                  alt="login"
+                  style={{
+                    width: "90%",
+                    maxWidth: "400px",
+                    objectFit: "contain"
+                  }}
                 />
-              )}
+              </Box>
+            </Grid>
 
-              <TextField
-                margin="normal"
-                required
-                fullWidth
-                label="Username"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-              />
-
-              <TextField
-                margin="normal"
-                required
-                fullWidth
-                label="Password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-
-              <p style={{ color: "red" }}>{error}</p>
-
-              <Button
-                fullWidth
-                variant="contained"
-                sx={{ mt: 3 }}
-                onClick={handleAuth}
+            <Grid item xs={12} md={6}>
+              <Box
+                sx={{
+                  p: { xs: 3, sm: 5 },
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  height: "100%"
+                }}
               >
-                {formState === 0 ? "Login" : "Register"}
-              </Button>
-            </Box>
-          </Box>
-        </Grid>
-      </Grid>
+                {/* Header */}
+                <Box sx={{ textAlign: "center", mb: 2 }}>
+                  <Avatar sx={{ m: "auto", bgcolor: "secondary.main" }}>
+                    <LockOutlinedIcon />
+                  </Avatar>
 
-      <Snackbar
-        open={open}
-        autoHideDuration={4000}
-        message={message}
-        onClose={() => setOpen(false)}
-      />
-    </ThemeProvider>
+                  <Typography variant="h5" sx={{ mt: 1, fontWeight: 600 }}>
+                    {formState === 0 ? "Login" : "Register"}
+                  </Typography>
+                </Box>
+
+                <Box
+                  sx={{
+                    display: "flex",
+                    justifyContent: "center",
+                    gap: 2,
+                    mb: 2
+                  }}
+                >
+                  <Button
+                    variant={formState === 0 ? "contained" : "outlined"}
+                    onClick={() => setFormState(0)}
+                  >
+                    Sign In
+                  </Button>
+
+                  <Button
+                    variant={formState === 1 ? "contained" : "outlined"}
+                    onClick={() => setFormState(1)}
+                  >
+                    Sign Up
+                  </Button>
+                </Box>
+
+              
+                <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                  {formState === 1 && (
+                    <TextField
+                      label="Full Name"
+                      fullWidth
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                    />
+                  )}
+
+                  <TextField
+                    label="Username"
+                    fullWidth
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                  />
+
+                  <TextField
+                    label="Password"
+                    type="password"
+                    fullWidth
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
+
+                  {error && (
+                    <Typography color="error" variant="body2">
+                      {error}
+                    </Typography>
+                  )}
+
+                  <Button
+                    fullWidth
+                    variant="contained"
+                    size="large"
+                    onClick={handleAuth}
+                    sx={{ mt: 1, py: 1.2 }}
+                  >
+                    {formState === 0 ? "Login" : "Register"}
+                  </Button>
+
+                
+                  <Typography align="center" variant="body2">
+                    {formState === 0
+                      ? "Don't have an account?"
+                      : "Already have an account?"}
+
+                    <span
+                      onClick={() =>
+                        setFormState(formState === 0 ? 1 : 0)
+                      }
+                      style={{
+                        color: "#7c3aed",
+                        cursor: "pointer",
+                        marginLeft: 5,
+                        fontWeight: 600
+                      }}
+                    >
+                      {formState === 0 ? "Sign Up" : "Sign In"}
+                    </span>
+                  </Typography>
+                </Box>
+              </Box>
+            </Grid>
+          </Grid>
+
+          {/* Snackbar */}
+          <Snackbar
+            open={open}
+            autoHideDuration={4000}
+            message={message}
+            onClose={() => setOpen(false)}
+          />
+        </Grid>
+        
+      </ThemeProvider>
+        <Footer />
+        </div>
     </>
   );
 }

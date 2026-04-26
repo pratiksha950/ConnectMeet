@@ -163,7 +163,7 @@ body {
 }
 
 .primaryBtn {
-  background: #4a6cf7;
+  background: #253884;
   color: white;
   padding: 12px 20px;
   border-radius: 8px;
@@ -288,7 +288,6 @@ body {
   color: #555;
 }
 
-/* MINI FEATURES */
 .featuresMini {
   display: flex;
   gap: 20px;
@@ -296,7 +295,6 @@ body {
   color: #444;
 }
 
-/* BUTTONS */
 .heroBtns {
   display: flex;
   gap: 15px;
@@ -326,13 +324,12 @@ body {
   color: #777;
 }
 
-/* RIGHT IMAGE */
 .heroRight {
   position: relative;
 }
 
 .imageWrapper {
-  background: radial-gradient(circle, #c7d2fe, #eef2ff);
+  background: radial-gradient(circle, #b2b8d1, #eef2ff);
   padding: 30px;
   border-radius: 30px;
 
@@ -342,15 +339,15 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden; /* prevents overflow */
+  overflow: hidden;
 }
 
 .heroRight img {
-  width: 125%;   /* instead of fixed 400px */
+  width: 125%;   
   max-width: 420px;
   border-radius: 20px;
  
-  transform: rotate(-5deg); /* bring back modern tilt */
+  transform: rotate(-5deg);
 }
 /* DEVICES */
 .devices {
@@ -452,7 +449,7 @@ body {
 
 /* BIG FOOTER */
 .bigFooter {
-  margin-top: 100px;
+ 
   background: linear-gradient(135deg, #100a6d, #312e81);
   color: white;
   padding: 80px 60px 30px;
@@ -654,3 +651,9 @@ body {
 }
 
 
+.page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  font-family: "Poppins", sans-serif;
+  padding: 20px 60px;
+}
