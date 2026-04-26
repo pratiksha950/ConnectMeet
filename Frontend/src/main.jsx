@@ -7,6 +7,7 @@ import Authentication from './pages/authentication'
 import LandingPage from './pages/landing'
 import VideoMeet from './pages/VideoMeet'
 import HomeComponent from './pages/HomeComponent'
+import History from './pages/History'
 
 import { AuthProvider } from './contexts/AuthContext'
 
@@ -23,6 +24,7 @@ createRoot(document.getElementById('root')).render(
          <Route path='/video-meet/:meetingCode' element={<VideoMeet />} />
           <Route path='*' element={<h1>404 Not Found</h1>} />
           <Route path='/home' element={<HomeComponent />} />
+          <Route path='/history' element={<History />} />
         </Routes>
 
       </AuthProvider>
