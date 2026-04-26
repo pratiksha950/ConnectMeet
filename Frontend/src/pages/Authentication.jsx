@@ -11,6 +11,7 @@ import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { AuthContext } from "../contexts/AuthContext";
 import logo3 from "../assets/logo3.png";
+import Navbar from "../components/Navbar";
 
 const defaultTheme = createTheme();
 
@@ -47,6 +48,8 @@ function Authentication() {
   };
 
   return (
+    <>
+    <Navbar />
     <ThemeProvider theme={defaultTheme}>
       <Grid container component="main" sx={{ height: "100vh" }}>
         <CssBaseline />
@@ -153,6 +156,7 @@ function Authentication() {
         onClose={() => setOpen(false)}
       />
     </ThemeProvider>
+    </>
   );
 }
 
