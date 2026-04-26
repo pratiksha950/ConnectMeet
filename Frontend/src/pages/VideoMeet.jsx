@@ -570,18 +570,18 @@ export default function VideoMeetComponent() {
           )}
 
           <div className={styles.buttonContainers}>
-            <IconButton onClick={handleVideo} style={{ color: "white" }}>
+            <IconButton onClick={handleVideo} style={{ color: "black" }}>
               {video === true ? <VideocamIcon /> : <VideocamOffIcon />}
             </IconButton>
             <IconButton onClick={handleEndCall} style={{ color: "red" }}>
               <CallEndIcon />
             </IconButton>
-            <IconButton onClick={handleAudio} style={{ color: "white" }}>
+            <IconButton onClick={handleAudio} style={{ color: "black" }}>
               {audio === true ? <MicIcon /> : <MicOffIcon />}
             </IconButton>
 
             {screenAvailable === true ? (
-              <IconButton onClick={handleScreen} style={{ color: "white" }}>
+              <IconButton onClick={handleScreen} style={{ color: "black" }}>
                 {screen === true ? (
                   <ScreenShareIcon />
                 ) : (
@@ -595,7 +595,7 @@ export default function VideoMeetComponent() {
             <Badge badgeContent={newMessages} max={999} color="orange">
               <IconButton
                 onClick={() => setModal(!showModal)}
-                style={{ color: "white" }}
+                style={{ color: "black" }}
               >
                 <ChatIcon />{" "}
               </IconButton>

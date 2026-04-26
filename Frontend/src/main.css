@@ -1,7 +1,6 @@
 .landingPageContainer {
   width: 100vw;
   height: 100vh;
-  /* background: url("/public/background.png"); */
   background-repeat: no-repeat;
   background-size: cover;
   color: rgb(179, 176, 176);
@@ -101,7 +100,6 @@ body {
   font-family: "Poppins", sans-serif;
 }
 
-/* NAVBAR */
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -134,7 +132,6 @@ body {
   cursor: pointer;
 }
 
-/* HERO */
 .heroSection {
   display: flex;
   align-items: center;
@@ -178,12 +175,10 @@ body {
   cursor: pointer;
 }
 
-/* IMAGE */
 .heroImage img {
   width: 400px;
 }
 
-/* FEATURES */
 .featuresSection {
   text-align: center;
   padding: 60px 20px;
@@ -203,7 +198,6 @@ body {
   box-shadow: 0 5px 15px rgba(0,0,0,0.1);
 }
 
-/* MAIN */
 .landingPage {
   min-height: 100vh;
   background: linear-gradient(135deg, #eef2ff, #f8fafc);
@@ -211,7 +205,6 @@ body {
   padding: 20px 60px;
 }
 
-/* NAVBAR */
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -251,7 +244,6 @@ body {
   cursor: pointer;
 }
 
-/* HERO */
 .hero {
   display: flex;
   justify-content: space-between;
@@ -259,7 +251,6 @@ body {
   margin-top: 60px;
 }
 
-/* LEFT */
 .heroLeft {
   max-width: 500px;
 }
@@ -317,7 +308,6 @@ body {
   cursor: pointer;
 }
 
-/* TRUST TEXT */
 .trusted {
   margin-top: 20px;
   font-size: 14px;
@@ -349,7 +339,6 @@ body {
  
   transform: rotate(-5deg);
 }
-/* DEVICES */
 .devices {
   margin-top: 80px;
   text-align: center;
@@ -363,14 +352,12 @@ body {
   color: #444;
 }
 
-/* MOBILE RESPONSIVE */
 @media (max-width: 768px) {
 
   .landingPage {
     padding: 20px;
   }
 
-  /* NAVBAR */
   .navbar {
     padding: 15px 10px;
   }
@@ -388,7 +375,6 @@ body {
     font-size: 14px;
   }
 
-  /* HERO SECTION */
   .hero {
     flex-direction: column;
     text-align: center;
@@ -414,7 +400,6 @@ body {
     font-size: 14px;
   }
 
-  /* BUTTONS */
   .heroBtns {
     justify-content: center;
     flex-direction: column;
@@ -438,16 +423,14 @@ body {
   .heroRight img {
     width: 100%;
     max-width: 260px;
-    transform: rotate(0deg); /* remove tilt for mobile */
+    transform: rotate(0deg); 
   }
 
-  /* TRUST TEXT */
   .trusted {
     font-size: 12px;
   }
 }
 
-/* BIG FOOTER */
 .bigFooter {
  
   background: linear-gradient(135deg, #100a6d, #312e81);
@@ -456,7 +439,6 @@ body {
   border-radius: 40px 40px 0 0;
 }
 
-/* TOP SECTION */
 .footerTop {
   display: flex;
   justify-content: space-between;
@@ -464,7 +446,6 @@ body {
   gap: 60px;
 }
 
-/* BRAND */
 .footerBrand {
   max-width: 280px;
 }
@@ -480,7 +461,6 @@ body {
   cursor: pointer;
 }
 
-/* GRID LINKS */
 .footerGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -503,7 +483,6 @@ body {
   color: white;
 }
 
-/* SUBSCRIBE */
 .footerSubscribe {
   max-width: 280px;
 }

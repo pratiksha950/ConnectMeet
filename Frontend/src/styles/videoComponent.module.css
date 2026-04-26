@@ -1,7 +1,7 @@
 .meetVideoContainer {
     position: relative;
-    height: 100vh;
-    background: rgb(1, 4, 48);
+    height: 80vh;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
 }
 
 .meetUserVideo {
@@ -18,10 +18,11 @@
     width: 100vw;
     bottom: 0;
     text-align: center;
+    
 }
 
 .buttonContainers svg {
-    font-size: 3rem;
+    font-size: 38px;
 }
 
 .conferenceView { 
@@ -41,9 +42,9 @@
 
 .chatRoom {
     position: absolute;
-    height: 90vh;
+    height: 70vh;
     right: 0;
-    background: white;
+    background: linear-gradient(135deg, #b1bfeb, #c8dcf1);
     border-radius: 10px;
     width: 30vw;
     padding-inline: 20px;

@@ -24,31 +24,24 @@ function Navbar() {
         color: "#000",
         margin: "20px",
         borderRadius: "20px",
-        border: "2px solid #6C63FF", // purple border
+        border: "2px solid #6C63FF",
         boxShadow: "0 8px 20px rgba(108, 99, 255, 0.15)",
       }}
     >
       <Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
         
-        {/* Logo */}
+      
         <Box
           sx={{ display: "flex", alignItems: "center", gap: 1, cursor: "pointer" }}
           onClick={() => navigate("/")}
         >
-          <Box
-            sx={{
-              width: 40,
-              height: 40,
-              borderRadius: "12px",
-              background: "linear-gradient(135deg, #6C63FF, #7F53AC)"
-            }}
-          />
+          
           <Typography variant="h6" sx={{ fontWeight: "bold" }}>
             Nexus
           </Typography>
         </Box>
 
-        {/* Desktop Menu */}
+      
         <Box
           sx={{
             display: { xs: "none", md: "flex" },
@@ -83,7 +76,7 @@ function Navbar() {
           </Button>
         </Box>
 
-        {/* Mobile Hamburger */}
+        
         <IconButton
           sx={{ display: { xs: "block", md: "none" } }}
           onClick={() => setOpen(true)}
@@ -91,7 +84,7 @@ function Navbar() {
           <MenuIcon />
         </IconButton>
 
-        {/* Drawer (Mobile Menu) */}
+       
         <Drawer
           anchor="right"
           open={open}
