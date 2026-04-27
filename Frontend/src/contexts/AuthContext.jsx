@@ -2,9 +2,8 @@ import axios from "axios";
 import httpStatus from "http-status";
 import { createContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import server from "../environment";
 
-
-const server = "http://localhost:8000";
 
 
 const client = axios.create({

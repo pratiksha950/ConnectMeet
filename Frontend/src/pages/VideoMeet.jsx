@@ -15,7 +15,7 @@ import server from "../environment";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
-const server_url = server;
+const server_url = server.prod;
 
 var connections = {};
 
