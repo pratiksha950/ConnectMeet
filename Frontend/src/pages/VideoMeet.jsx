@@ -12,10 +12,9 @@ import ScreenShareIcon from "@mui/icons-material/ScreenShare";
 import StopScreenShareIcon from "@mui/icons-material/StopScreenShare";
 import ChatIcon from "@mui/icons-material/Chat";
 import server from "../environment";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
+import Fab from "@mui/material/Fab";
 
-const server_url = server.prod;
+const server_url = server;
 
 var connections = {};
 
@@ -33,7 +32,7 @@ export default function VideoMeetComponent() {
 
   let [audioAvailable, setAudioAvailable] = useState(true);
 
-  let [video, setVideo] = useState([]);
+  let [video, setVideo] = useState(false);
 
   let [audio, setAudio] = useState();
 
@@ -65,7 +64,7 @@ export default function VideoMeetComponent() {
   useEffect(() => {
     console.log("HELLO");
     getPermissions();
-  });
+  },[]);
 
   let getDislayMedia = () => {
     if (screen) {
@@ -500,7 +499,6 @@ export default function VideoMeetComponent() {
 
   return (
     <div>
-        <Navbar />
       {askForUsername === true ? (
         <div>
           <div className={styles.centerBox}>
@@ -592,7 +590,7 @@ export default function VideoMeetComponent() {
               <></>
             )}
 
-            <Badge badgeContent={newMessages} max={999} color="orange">
+            <Badge badgeContent={newMessages} max={999} color="secondary">
               <IconButton
                 onClick={() => setModal(!showModal)}
                 style={{ color: "black" }}
@@ -626,7 +624,6 @@ export default function VideoMeetComponent() {
           </div>
         </div>
       )}
-      <Footer />
     </div>
   );
 }

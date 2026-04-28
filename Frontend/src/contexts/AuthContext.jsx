@@ -2,99 +2,98 @@ import axios from "axios";
 import httpStatus from "http-status";
 import { createContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import server from "../environment";
 
+// API base URL
+const server = "http://localhost:8000";
 
-
+// axios instance
 const client = axios.create({
   baseURL: `${server}/api/v1/users`,
 });
 
-
-export const AuthContext = createContext({});
-
+// ✅ Context (DEFAULT EXPORT STYLE = safest)
+export const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const [userData, setUserData] = useState(null);
-  const router = useNavigate();
+  const navigate = useNavigate();
 
+  // REGISTER
   const handleRegister = async (name, username, password) => {
     try {
-      const request = await client.post("/register", {
+      const res = await client.post("/register", {
         name,
         username,
         password,
       });
 
-      if (request.status === httpStatus.CREATED) {
-        return request.data.message;
+      if (res.status === httpStatus.CREATED) {
+        return res.data.message;
       }
     } catch (err) {
       throw err?.response?.data?.message || "Registration failed";
     }
   };
 
-
+  // LOGIN
   const handleLogin = async (username, password) => {
     try {
-      const request = await client.post("/login", {
+      const res = await client.post("/login", {
         username,
         password,
       });
 
-      if (request.status === httpStatus.OK) {
-        localStorage.setItem("token", request.data.token);
-        setUserData(request.data.user);
+      if (res.status === httpStatus.OK) {
+        localStorage.setItem("token", res.data.token);
+        setUserData(res.data.user);
 
-        
-        router("/home");
+        navigate("/home");
       }
     } catch (err) {
       throw err?.response?.data?.message || "Login failed";
     }
   };
 
-
+  // GET HISTORY
   const getHistoryOfUser = async () => {
     try {
-      const request = await client.get("/get_all_activity", {
+      const res = await client.get("/get_all_activity", {
         params: {
           token: localStorage.getItem("token"),
         },
       });
 
-      return request.data;
+      return res.data;
     } catch (err) {
       throw err?.response?.data?.message || "Failed to fetch history";
     }
   };
 
-
+  // ADD HISTORY
   const addToUserHistory = async (meetingCode) => {
     try {
-      const request = await client.post("/add_to_activity", {
+      const res = await client.post("/add_to_activity", {
         token: localStorage.getItem("token"),
         meeting_code: meetingCode,
       });
 
-      return request.data;
+      return res.data;
     } catch (err) {
       throw err?.response?.data?.message || "Failed to add history";
     }
   };
 
-
-  const data = {
-    userData,
-    setUserData,
-    handleRegister,
-    handleLogin,
-    getHistoryOfUser,
-    addToUserHistory,
-  };
-
   return (
-    <AuthContext.Provider value={data}>
+    <AuthContext.Provider
+      value={{
+        userData,
+        setUserData,
+        handleRegister,
+        handleLogin,
+        getHistoryOfUser,
+        addToUserHistory,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

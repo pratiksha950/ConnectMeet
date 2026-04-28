@@ -6,7 +6,6 @@ import { Button, IconButton, TextField } from '@mui/material';
 import RestoreIcon from '@mui/icons-material/Restore';
 import { AuthContext } from '../contexts/AuthContext';
 import logo3 from "../assets/logo3.png"
-import Navbar from '../components/Navbar';
 
 function HomeComponent() {
     let navigate = useNavigate();
@@ -21,7 +20,6 @@ function HomeComponent() {
 
     return (
         <>
-          <Navbar />
             <div className="navBar">
 
                 <div style={{ display: "flex", alignItems: "center" }}>

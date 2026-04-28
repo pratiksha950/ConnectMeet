@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
 
 import './index.css'
-import Authentication from './pages/authentication'
+import {Authentication} from './pages/Authentication'
 import LandingPage from './pages/landing'
 import VideoMeet from './pages/VideoMeet'
 import HomeComponent from './pages/HomeComponent'

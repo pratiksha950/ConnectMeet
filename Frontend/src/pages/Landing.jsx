@@ -1,8 +1,7 @@
 import "../main.css";
 import { Link, useNavigate } from "react-router-dom";
 import logo3 from "../assets/logo3.png"
-import Footer from "../components/Footer";
-import Navbar from "../components/Navbar";
+import Home from "../components/home";
 
 export default function LandingPage() {
   const router = useNavigate();
@@ -10,8 +9,7 @@ export default function LandingPage() {
   return (
     <div className="landingPage">
 
-     <Navbar />
-      
+      <Home />
 
       {/* HERO SECTION */}
       <div className="hero">
@@ -61,7 +59,6 @@ export default function LandingPage() {
       </div>
 
       
-    <Footer />
     </div>
   );
 }
