@@ -20,11 +20,11 @@ createRoot(document.getElementById('root')).render(
 
         <Routes>
           
-          <Route path='/' element={<LandingPage />} />
+          <Route path='/' element={<HomeComponent />} />
           <Route path='/auth' element={<Authentication />} />
          <Route path='/video-meet' element={<VideoMeet />} />
           <Route path='*' element={<h1>404 Not Found</h1>} />
-          <Route path='/home' element={<HomeComponent />} />
+          <Route path='/home' element={<LandingPage />} />
           <Route path='/history' element={<History />} />
         </Routes>
 
