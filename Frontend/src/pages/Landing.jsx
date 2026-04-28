@@ -1,15 +1,12 @@
 import "../main.css";
 import { Link, useNavigate } from "react-router-dom";
 import logo3 from "../assets/logo3.png"
-import Home from "../components/home";
 
 export default function LandingPage() {
   const router = useNavigate();
 
   return (
     <div className="landingPage">
-
-      <Home />
 
       {/* HERO SECTION */}
       <div className="hero">
@@ -42,7 +39,8 @@ export default function LandingPage() {
 
             <button
               className="secondaryBtn"
-              onClick={() => router("/aljk23")}
+              // onClick={() => router("/aljk23")}
+              onClick={() => router("/home")}
             >
               Join Meeting
             </button>
