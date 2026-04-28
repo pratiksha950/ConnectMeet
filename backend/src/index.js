@@ -30,7 +30,7 @@ app.get("/", (req, res) => {
 
 app.use("/api/v1/users", userRouter);
 
-app.listen(PORT, () => {
+server.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
   connectDB()
 });
