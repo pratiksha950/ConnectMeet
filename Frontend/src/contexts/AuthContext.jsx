@@ -3,8 +3,8 @@ import httpStatus from "http-status";
 import { createContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-// API base URL
-const server = "http://localhost:8000";
+import server from "../environment";
+
 
 // axios instance
 const client = axios.create({
