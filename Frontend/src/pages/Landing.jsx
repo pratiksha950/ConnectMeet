@@ -2,7 +2,7 @@ import "../main.css";
 import { Link, useNavigate } from "react-router-dom";
 import logo3 from "../assets/logo3.png"
 
-export default function LandingPage() {
+export default function Landing() {
   const router = useNavigate();
 
   return (

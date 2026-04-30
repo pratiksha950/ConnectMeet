@@ -4,7 +4,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
 
 import './index.css'
 import {Authentication} from './pages/Authentication'
-import LandingPage from './pages/landing'
+import Landing from './pages/landing'
 import VideoMeet from './pages/VideoMeet'
 import HomeComponent from './pages/HomeComponent'
 import History from './pages/History'
@@ -22,7 +22,7 @@ createRoot(document.getElementById('root')).render(
 
         <Routes>
           
-          <Route path='/' element={<LandingPage  />} />
+          <Route path='/' element={<Landing  />} />
           <Route path='/auth' element={<Authentication />} />
          <Route path='/video-meet' element={<VideoMeet />} />
           <Route path='*' element={<h1>404 Not Found</h1>} />
