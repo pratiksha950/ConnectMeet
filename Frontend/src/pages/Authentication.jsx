@@ -87,7 +87,7 @@ export function Authentication() {
           }}
         >
           {/* LEFT IMAGE */}
-          <Grid item xs={12} md={6}>
+          <Grid xs={12} md={6}>
             <Box
               sx={{
                 display: { xs: "none", md: "flex" },
@@ -110,7 +110,7 @@ export function Authentication() {
           </Grid>
 
           {/* FORM */}
-          <Grid item xs={12} md={6}>
+          <Grid xs={12} md={6}>
             <Box
               sx={{
                 p: { xs: 3, sm: 5 },
