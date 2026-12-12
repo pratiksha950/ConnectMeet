@@ -4,7 +4,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
 
 import './index.css'
 import {Authentication} from './pages/Authentication'
-import Landing from './pages/landing'
+import Landing from './pages/Landing'
 import VideoMeet from './pages/VideoMeet'
 import HomeComponent from './pages/HomeComponent'
 import History from './pages/History'
