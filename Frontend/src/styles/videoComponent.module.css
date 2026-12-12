@@ -59,6 +59,42 @@
 .chattingArea {
     position: absolute;
     bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding-bottom: 12px;
+}
+
+.chattingDisplay {
+    height: calc(100% - 115px);
+    overflow-y: auto;
+    padding: 12px 4px;
+}
+
+.sentMessage,
+.receivedMessage {
+    width: fit-content;
+    max-width: 85%;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.sentMessage {
+    margin-left: auto;
+    background: #dbeafe;
+}
+
+.receivedMessage {
+    margin-right: auto;
+    background: #fff;
+}
+
+.messageSender {
+    margin-bottom: 3px;
+    font-weight: 600;
 }
 
 .centerBox {            

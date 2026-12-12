@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react'
+import { useContext, useState } from 'react'
 import withAuth from '../utils/withAuth'
 import { useNavigate } from 'react-router-dom'
 import "../main.css";
@@ -12,11 +12,15 @@ function HomeComponent() {
     let navigate = useNavigate();
     const [meetingCode, setMeetingCode] = useState("");
 
+    const createMeetingCode = () =>
+        globalThis.crypto?.randomUUID?.() ??
+        `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
     const {addToUserHistory} = useContext(AuthContext);
     let handleJoinVideoCall = async () => {
-        await addToUserHistory(meetingCode)
-       navigate(`/video-meet`)
+        const roomId = meetingCode.trim() || createMeetingCode();
+        await addToUserHistory(roomId)
+        navigate(`/video-meet?room=${encodeURIComponent(roomId)}`)
     }
 
     return (
