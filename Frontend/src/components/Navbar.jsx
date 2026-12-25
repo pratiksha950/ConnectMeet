@@ -37,7 +37,7 @@ function Navbar() {
         >
           
           <Typography variant="h6" sx={{ fontWeight: "bold" }}>
-            Nexus
+            ConnectMeet
           </Typography>
         </Box>
 
