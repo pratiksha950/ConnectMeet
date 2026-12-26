@@ -38,14 +38,19 @@ export function Authentication() {
     try {
       setError("");
 
-      // ❗ SAFETY CHECK (prevents crash if context not ready)
       if (!handleLogin || !handleRegister) {
         throw new Error("AuthContext not available");
       }
 
       if (formState === 0) {
+        if (!username.trim() || !password) {
+          throw new Error("Please enter your username and password.");
+        }
         await handleLogin(username, password);
       } else {
+        if (!name.trim() || !username.trim() || !password) {
+          throw new Error("Please enter your name, username, and password.");
+        }
         const result = await handleRegister(name, username, password);
 
         setUsername("");

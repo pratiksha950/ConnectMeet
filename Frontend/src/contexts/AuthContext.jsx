@@ -11,11 +11,19 @@ const client = axios.create({
   baseURL: `${server}/api/v1/users`,
 });
 
+const getErrorMessage = (error, fallback) =>
+  error?.response?.data?.message ||
+  error?.message ||
+  (typeof error === "string" ? error : fallback);
+
 // ✅ Context (DEFAULT EXPORT STYLE = safest)
 export const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const [userData, setUserData] = useState(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(() =>
+    Boolean(localStorage.getItem("token"))
+  );
   const navigate = useNavigate();
 
   // REGISTER
@@ -30,8 +38,9 @@ export const AuthProvider = ({ children }) => {
       if (res.status === httpStatus.CREATED) {
         return res.data.message;
       }
+      throw new Error("Registration failed");
     } catch (err) {
-      throw err?.response?.data?.message || "Registration failed";
+      throw new Error(getErrorMessage(err, "Registration failed"), { cause: err });
     }
   };
 
@@ -46,12 +55,22 @@ export const AuthProvider = ({ children }) => {
       if (res.status === httpStatus.OK) {
         localStorage.setItem("token", res.data.token);
         setUserData(res.data.user);
+        setIsAuthenticated(true);
 
         navigate("/home");
+        return;
       }
+      throw new Error("Login failed");
     } catch (err) {
-      throw err?.response?.data?.message || "Login failed";
+      throw new Error(getErrorMessage(err, "Login failed"), { cause: err });
     }
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    setUserData(null);
+    setIsAuthenticated(false);
+    navigate("/");
   };
 
   // GET HISTORY
@@ -65,7 +84,7 @@ export const AuthProvider = ({ children }) => {
 
       return res.data;
     } catch (err) {
-      throw err?.response?.data?.message || "Failed to fetch history";
+      throw new Error(getErrorMessage(err, "Failed to fetch history"), { cause: err });
     }
   };
 
@@ -79,7 +98,7 @@ export const AuthProvider = ({ children }) => {
 
       return res.data;
     } catch (err) {
-      throw err?.response?.data?.message || "Failed to add history";
+      throw new Error(getErrorMessage(err, "Failed to add history"), { cause: err });
     }
   };
 
@@ -88,8 +107,10 @@ export const AuthProvider = ({ children }) => {
       value={{
         userData,
         setUserData,
+        isAuthenticated,
         handleRegister,
         handleLogin,
+        handleLogout,
         getHistoryOfUser,
         addToUserHistory,
       }}

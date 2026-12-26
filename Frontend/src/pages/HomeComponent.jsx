@@ -16,7 +16,7 @@ function HomeComponent() {
         globalThis.crypto?.randomUUID?.() ??
         `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
-    const {addToUserHistory} = useContext(AuthContext);
+    const {addToUserHistory, handleLogout} = useContext(AuthContext);
     let handleJoinVideoCall = async () => {
         const roomId = meetingCode.trim() || createMeetingCode();
         await addToUserHistory(roomId)
@@ -39,10 +39,7 @@ function HomeComponent() {
                     </IconButton>
                     <p>History</p>
 
-                    <Button onClick={() => {
-                        localStorage.removeItem("token")
-                        navigate("/auth")
-                    }}>
+                    <Button onClick={handleLogout}>
                         Logout
                     </Button>
                 </div>

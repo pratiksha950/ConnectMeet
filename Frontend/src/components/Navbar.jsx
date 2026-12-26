@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import {
   AppBar,
   Toolbar,
@@ -10,10 +10,12 @@ import {
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import { useNavigate } from "react-router-dom";
+import { AuthContext } from "../contexts/AuthContext";
 
 function Navbar() {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  const { isAuthenticated, userData, handleLogout } = useContext(AuthContext);
 
   return (
     <AppBar
@@ -49,31 +51,50 @@ function Navbar() {
             gap: 3
           }}
         >
-          <Typography
-            sx={{ cursor: "pointer" }}
-            onClick={() => navigate("/home")}
-          >
-            Join as Guest
-          </Typography>
+          {isAuthenticated ? (
+            <>
+              <Typography>{userData?.name || userData?.username || "Account"}</Typography>
+              <Button
+                variant="contained"
+                onClick={handleLogout}
+                sx={{
+                  borderRadius: "20px",
+                  textTransform: "none",
+                  background: "linear-gradient(135deg, #6C63FF, #7F53AC)"
+                }}
+              >
+                Logout
+              </Button>
+            </>
+          ) : (
+            <>
+              <Typography
+                sx={{ cursor: "pointer" }}
+                onClick={() => navigate("/home")}
+              >
+                Join as Guest
+              </Typography>
 
-          <Typography
-            sx={{ cursor: "pointer" }}
-            onClick={() => navigate("/auth")}
-          >
-            Register
-          </Typography>
+              <Typography
+                sx={{ cursor: "pointer" }}
+                onClick={() => navigate("/auth")}
+              >
+                Register
+              </Typography>
 
-          <Button
-            variant="contained"
-            onClick={() => navigate("/auth")}
-            sx={{
-              borderRadius: "20px",
-              textTransform: "none",
-              background: "linear-gradient(135deg, #6C63FF, #7F53AC)"
-            }}
-          >
-            Login
-          </Button>
+              <Button
+                variant="contained"
+                onClick={() => navigate("/auth")}
+                sx={{
+                  borderRadius: "20px",
+                  textTransform: "none",
+                  background: "linear-gradient(135deg, #6C63FF, #7F53AC)"
+                }}
+              >
+                Login
+              </Button>
+            </>
+          )}
         </Box>
 
         
@@ -99,31 +120,50 @@ function Navbar() {
               gap: 2
             }}
           >
-            <Typography
-              sx={{ cursor: "pointer" }}
-              onClick={() => { navigate("/home"); setOpen(false); }}
-            >
-              Join as Guest
-            </Typography>
+            {isAuthenticated ? (
+              <>
+                <Typography>{userData?.name || userData?.username || "Account"}</Typography>
+                <Button
+                  variant="contained"
+                  onClick={() => { setOpen(false); handleLogout(); }}
+                  sx={{
+                    borderRadius: "20px",
+                    textTransform: "none",
+                    background: "linear-gradient(135deg, #6C63FF, #7F53AC)"
+                  }}
+                >
+                  Logout
+                </Button>
+              </>
+            ) : (
+              <>
+                <Typography
+                  sx={{ cursor: "pointer" }}
+                  onClick={() => { navigate("/home"); setOpen(false); }}
+                >
+                  Join as Guest
+                </Typography>
 
-            <Typography
-              sx={{ cursor: "pointer" }}
-              onClick={() => { navigate("/auth"); setOpen(false); }}
-            >
-              Register
-            </Typography>
+                <Typography
+                  sx={{ cursor: "pointer" }}
+                  onClick={() => { navigate("/auth"); setOpen(false); }}
+                >
+                  Register
+                </Typography>
 
-            <Button
-              variant="contained"
-              onClick={() => { navigate("/auth"); setOpen(false); }}
-              sx={{
-                borderRadius: "20px",
-                textTransform: "none",
-                background: "linear-gradient(135deg, #6C63FF, #7F53AC)"
-              }}
-            >
-              Login
-            </Button>
+                <Button
+                  variant="contained"
+                  onClick={() => { navigate("/auth"); setOpen(false); }}
+                  sx={{
+                    borderRadius: "20px",
+                    textTransform: "none",
+                    background: "linear-gradient(135deg, #6C63FF, #7F53AC)"
+                  }}
+                >
+                  Login
+                </Button>
+              </>
+            )}
           </Box>
         </Drawer>
 
