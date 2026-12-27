@@ -2,11 +2,11 @@
 
 ## 🌐 Live Website
 
-[Add Your Live Website URL Here]
+https://nexus-frontend-72be.onrender.com
 
 ## 🔗 Backend API
 
-[Add Your Backend URL Here]
+https://nexus-backend-t8ow.onrender.com
 
 ---
 
