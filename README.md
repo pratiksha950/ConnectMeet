@@ -84,35 +84,6 @@ It allows users to create and join meeting rooms, communicate through real-time 
 
 ---
 
-## ⚙️ How to Run This Website
-
-### ▶️ Run Locally
-
-**1️⃣ Clone the repository**
-
-GitHub Repository: https://github.com/pratiksha950/ConnectMeet
-
-**2️⃣ Install Frontend Dependencies**
-
-Navigate to the frontend folder and install the required dependencies.
-
-**3️⃣ Run Frontend**
-
-Start the frontend development server.
-
-**4️⃣ Install Backend Dependencies**
-
-Navigate to the backend folder and install the required dependencies.
-
-**5️⃣ Configure Environment Variables**
-
-Create a `.env` file inside the backend folder and configure the required environment variables.
-
-**6️⃣ Run Backend**
-
-Start the backend server.
-
----
 
 ## 🚀 Future Enhancements
 
@@ -124,14 +95,4 @@ Start the backend server.
 
 ---
 
-## 👩‍💻 Developer
 
-**Pratiksha Salunke**
-
-B.E. Electronics & Computer Engineering
-
-GitHub: [@pratiksha950](https://github.com/pratiksha950)
-
----
-
-⭐ If you like this project, don't forget to give it a star on GitHub!
