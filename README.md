@@ -20,7 +20,7 @@ It allows users to create and join meeting rooms, communicate through real-time 
 
 ## 🏠 Homepage
 
-![ConnectMeet Homepage](client/src/assets/homepage.png)
+![ConnectMeet Homepage](Frontend/src/assets/home.png)
 
 ---
 
@@ -80,7 +80,7 @@ It allows users to create and join meeting rooms, communicate through real-time 
 
 ## 📂 Project Structure
 
-![ConnectMeet Project Structure](client/src/assets/folderstructure.png)
+![ConnectMeet Project Structure](Frontend/src/assets/structure.png)
 
 ---
 
