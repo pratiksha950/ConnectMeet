@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import io from "socket.io-client";
-import { Badge, Button, IconButton, TextField } from "@mui/material";
-import VideocamIcon from "@mui/icons-material/Videocam";
-import VideocamOffIcon from "@mui/icons-material/VideocamOff";
-import CallEndIcon from "@mui/icons-material/CallEnd";
-import MicIcon from "@mui/icons-material/Mic";
-import MicOffIcon from "@mui/icons-material/MicOff";
-import ScreenShareIcon from "@mui/icons-material/ScreenShare";
-import StopScreenShareIcon from "@mui/icons-material/StopScreenShare";
-import ChatIcon from "@mui/icons-material/Chat";
+import {
+  ArrowForwardRounded,
+  CallEndRounded,
+  ChatBubbleRounded,
+  CloseRounded,
+  ContentCopyRounded,
+  GroupsRounded,
+  MicOffRounded,
+  MicRounded,
+  PresentToAllRounded,
+  VideocamOffRounded,
+  VideocamRounded,
+} from "@mui/icons-material";
 import styles from "../styles/videoComponent.module.css";
 import server from "../environment";
 
@@ -41,7 +45,9 @@ export default function VideoMeetComponent() {
   const [screenAvailable] = useState(() =>
     Boolean(navigator.mediaDevices?.getDisplayMedia),
   );
-  const [showChat, setShowChat] = useState(true);
+  const [showChat, setShowChat] = useState(false);
+  const [showParticipants, setShowParticipants] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [messages, setMessages] = useState([]);
   const [message, setMessage] = useState("");
   const [newMessages, setNewMessages] = useState(0);
@@ -58,6 +64,7 @@ export default function VideoMeetComponent() {
   const seenMessagesRef = useRef(new Set());
   const chatDisplayRef = useRef(null);
   const usernameRef = useRef("");
+  const copyTimerRef = useRef(null);
 
   useEffect(() => {
     if (localVideoRef.current && localStreamRef.current) {
@@ -228,6 +235,8 @@ export default function VideoMeetComponent() {
     });
     socket.on("disconnect", (reason) => {
       console.warn("Meeting socket disconnected", reason);
+      socketIdRef.current = null;
+      setSocketId(null);
       peerConnections.forEach((peerConnection) =>
         peerConnection.close(),
       );
@@ -255,6 +264,7 @@ export default function VideoMeetComponent() {
     () => () => {
       localStreamRef.current?.getTracks().forEach((track) => track.stop());
       screenStreamRef.current?.getTracks().forEach((track) => track.stop());
+      window.clearTimeout(copyTimerRef.current);
     },
     [],
   );
@@ -377,6 +387,21 @@ export default function VideoMeetComponent() {
     setMessage("");
   };
 
+  const copyMeetingId = async () => {
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error("Clipboard access is unavailable in this browser.");
+      }
+      await navigator.clipboard.writeText(roomId);
+      setCopied(true);
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 1800);
+    } catch (error) {
+      console.error("Could not copy the meeting ID", error);
+      setMediaError("Could not copy the meeting ID. You can select and copy it manually.");
+    }
+  };
+
   const handleEndCall = () => {
     socketRef.current?.emit("leave-call");
     setConnected(false);
@@ -387,136 +412,179 @@ export default function VideoMeetComponent() {
 
   const toggleChat = () => {
     setShowChat((visible) => !visible);
+    setShowParticipants(false);
     setNewMessages(0);
   };
 
+  const toggleParticipants = () => {
+    setShowParticipants((visible) => !visible);
+    setShowChat(false);
+  };
+
+  const participantCount = videos.length + 1;
+  const videoGridLayout =
+    participantCount === 1
+      ? styles.videoGridOne
+      : participantCount <= 4
+        ? styles.videoGridTwoToFour
+        : participantCount <= 9
+          ? styles.videoGridFiveToNine
+          : styles.videoGridMany;
+
   return (
-    <div>
+    <main className={styles.meetingPage}>
       {askForUsername ? (
-        <div>
-          <div className={styles.centerBox}>
-            <h2 className={styles.heading}>Welcome</h2>
-            <p className={styles.subHeading}>Enter your name to join the meeting</p>
-            <p className={styles.subHeading}>Meeting code: {roomId}</p>
-          </div>
-          <div className={styles.formContainer}>
-            <TextField
-              label="Username"
-              value={username}
-              onChange={(event) => setUsername(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") void connect();
-              }}
-            />
-            <Button variant="contained" onClick={() => void connect()}>
-              Connect
-            </Button>
-            {mediaError && <p role="alert">{mediaError}</p>}
-          </div>
-          <div className={styles.videoContainer}>
-            <video
-              ref={localVideoRef}
-              autoPlay
-              muted
-              playsInline
-              className={styles.video}
-            />
-          </div>
-        </div>
-      ) : (
-        <div className={styles.meetVideoContainer}>
-          {showChat && (
-            <div className={styles.chatRoom}>
-              <div className={styles.chatContainer}>
-                <h1>Chat</h1>
-                <div className={styles.chattingDisplay} ref={chatDisplayRef}>
-                  {messages.length > 0 ? (
-                    messages.map((item) => (
-                      <div
-                        key={item.id}
-                        className={
-                          item.senderId === socketId
-                            ? styles.sentMessage
-                            : styles.receivedMessage
-                        }
-                      >
-                        <p className={styles.messageSender}>{item.sender}</p>
-                        <p>{item.data}</p>
-                      </div>
-                    ))
-                  ) : (
-                    <p>No Messages Yet</p>
-                  )}
+        <section className={styles.prejoin}>
+          <div className={styles.prejoinCard}>
+            <div className={styles.prejoinCopy}>
+              <span className={styles.brandLabel}><VideocamRounded /> ConnectMeet</span>
+              <span className={styles.eyebrow}>Your room is ready</span>
+              <h1>Make yourself<br />at home.</h1>
+              <p>Choose how you’ll appear, then join the conversation.</p>
+              <form className={styles.prejoinForm} onSubmit={(event) => { event.preventDefault(); void connect(); }}>
+                <label htmlFor="meeting-display-name">Your name</label>
+                <input
+                  id="meeting-display-name"
+                  value={username}
+                  onChange={(event) => setUsername(event.target.value)}
+                  placeholder="Enter your name"
+                  autoComplete="name"
+                  required
+                />
+                <div className={styles.prejoinRoom}>
+                  <span>Meeting ID</span>
+                  <strong>{roomId}</strong>
                 </div>
-                <form className={styles.chattingArea} onSubmit={sendMessage}>
-                  <TextField
-                    value={message}
-                    onChange={(event) => setMessage(event.target.value)}
-                    label="Enter Your chat"
-                    size="small"
-                    fullWidth
-                  />
-                  <Button type="submit" variant="contained" disabled={!message.trim()}>
-                    Send
-                  </Button>
-                </form>
+                {mediaError && <p className={styles.meetingError} role="alert">{mediaError}</p>}
+                <button className={styles.joinButton} type="submit">
+                  Join meeting <VideocamRounded />
+                </button>
+                <p className={styles.permissionNote}>Your browser will ask for camera and microphone access.</p>
+              </form>
+            </div>
+            <div className={styles.prejoinPreview}>
+              <div className={styles.previewStatus}><span /> Camera preview</div>
+              <div className={styles.localPreview}>
+                <video ref={localVideoRef} autoPlay muted playsInline />
+                <div className={styles.cameraPlaceholder}><VideocamOffRounded /><span>Your preview appears here</span></div>
+                <span className={styles.previewName}>{username.trim() || "You"}</span>
+              </div>
+              <div className={styles.previewPrivacy}><span><MicRounded /></span><span><VideocamRounded /></span><p>Your video is only shared after you join.</p></div>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <section className={styles.meetingRoom}>
+          <header className={styles.meetingHeader}>
+            <a className={styles.meetingBrand} href="/" aria-label="ConnectMeet home">
+              <span><VideocamRounded /></span> ConnectMeet
+            </a>
+            <div className={styles.meetingRoomInfo}>
+              <span className={styles.roomLabel}>Meeting room</span>
+              <strong>{roomId}</strong>
+              <button type="button" className={styles.copyButton} onClick={() => void copyMeetingId()} aria-label="Copy meeting ID">
+                {copied ? "Copied" : <ContentCopyRounded />}
+              </button>
+            </div>
+            <div className={styles.connectionStatus}>
+              <span className={socketId ? styles.statusConnected : styles.statusConnecting} />
+              {socketId ? "Connected" : "Connecting"}
+            </div>
+          </header>
+
+          <div className={styles.meetingBody}>
+            <div className={styles.meetingStage}>
+              <div className={styles.stageHeading}>
+                <div><h1>Your conversation</h1><p>{videos.length + 1} {videos.length === 0 ? "participant" : "participants"}</p></div>
+                <span className={`${styles.stageLive} ${socketId ? "" : styles.stageConnecting}`}><i /> {socketId ? "Live" : "Connecting"}</span>
+              </div>
+              {videos.length === 0 && (
+                <div className={styles.waitingCard}>
+                  <span className={styles.waitingIcon}><GroupsRounded /></span>
+                  <div><h2>Waiting for others to join</h2><p>Share the meeting ID to bring everyone together.</p></div>
+                  <button type="button" onClick={() => void copyMeetingId()}>{copied ? "Copied to clipboard" : "Copy meeting ID"} <ContentCopyRounded /></button>
+                </div>
+              )}
+              <div className={`${styles.videoGrid} ${videoGridLayout}`}>
+                {videos.map((participant) => (
+                  <article className={styles.participantTile} key={participant.socketId}>
+                    <video
+                      data-socket={participant.socketId}
+                      ref={(element) => {
+                        if (element && participant.stream) element.srcObject = participant.stream;
+                      }}
+                      autoPlay
+                      playsInline
+                    />
+                    <span className={styles.participantName}><i /> Guest participant</span>
+                  </article>
+                ))}
+                <article className={`${styles.participantTile} ${styles.localTile}`}>
+                  <video ref={localVideoRef} autoPlay muted playsInline />
+                  {!video && <div className={styles.cameraOffOverlay}><VideocamOffRounded /><span>Camera is off</span></div>}
+                  <span className={styles.participantName}><i /> {username || "You"} (you) {audio ? <MicRounded /> : <MicOffRounded />}</span>
+                </article>
+              </div>
+              {mediaError && <p className={styles.meetingError} role="alert">{mediaError}</p>}
+              <div className={styles.controlDock}>
+                <button type="button" className={audio ? styles.controlButton : `${styles.controlButton} ${styles.controlDisabled}`} onClick={handleAudio} aria-label={audio ? "Mute microphone" : "Unmute microphone"}>
+                  {audio ? <MicRounded /> : <MicOffRounded />}<span>{audio ? "Mute" : "Unmute"}</span>
+                </button>
+                <button type="button" className={video ? styles.controlButton : `${styles.controlButton} ${styles.controlDisabled}`} onClick={handleVideo} aria-label={video ? "Turn camera off" : "Turn camera on"}>
+                  {video ? <VideocamRounded /> : <VideocamOffRounded />}<span>{video ? "Camera" : "Camera off"}</span>
+                </button>
+                {screenAvailable && (
+                  <button type="button" className={screen ? `${styles.controlButton} ${styles.controlActive}` : styles.controlButton} onClick={() => void handleScreen()} aria-label={screen ? "Stop sharing screen" : "Share screen"}>
+                    <PresentToAllRounded /><span>{screen ? "Stop share" : "Share"}</span>
+                  </button>
+                )}
+                <button type="button" className={showParticipants ? `${styles.controlButton} ${styles.controlActive}` : styles.controlButton} onClick={toggleParticipants} aria-label="Toggle participants">
+                  <GroupsRounded /><span>People</span><b>{videos.length + 1}</b>
+                </button>
+                <button type="button" className={showChat ? `${styles.controlButton} ${styles.controlActive}` : styles.controlButton} onClick={toggleChat} aria-label="Toggle chat">
+                  <ChatBubbleRounded /><span>Chat</span>{newMessages > 0 && <b>{newMessages}</b>}
+                </button>
+                <button type="button" className={`${styles.controlButton} ${styles.leaveButton}`} onClick={handleEndCall} aria-label="Leave meeting">
+                  <CallEndRounded /><span>Leave</span>
+                </button>
               </div>
             </div>
-          )}
 
-          <div className={styles.buttonContainers}>
-            <IconButton onClick={handleVideo} style={{ color: "black" }}>
-              {video ? <VideocamIcon /> : <VideocamOffIcon />}
-            </IconButton>
-            <IconButton onClick={handleEndCall} style={{ color: "red" }}>
-              <CallEndIcon />
-            </IconButton>
-            <IconButton onClick={handleAudio} style={{ color: "black" }}>
-              {audio ? <MicIcon /> : <MicOffIcon />}
-            </IconButton>
-            {screenAvailable && (
-              <IconButton onClick={() => void handleScreen()} style={{ color: "black" }}>
-                {screen ? <StopScreenShareIcon /> : <ScreenShareIcon />}
-              </IconButton>
-            )}
-            <Badge badgeContent={newMessages} max={999} color="secondary">
-              <IconButton onClick={toggleChat} style={{ color: "black" }}>
-                <ChatIcon />
-              </IconButton>
-            </Badge>
-          </div>
-
-          <video
-            className={styles.meetUserVideo}
-            ref={localVideoRef}
-            autoPlay
-            muted
-            playsInline
-          />
-
-          <div className={styles.conferenceView}>
-            {videos.length === 0 ? (
-              <p>Waiting for another participant...</p>
-            ) : (
-              videos.map((participant) => (
-                <div key={participant.socketId}>
-                  <video
-                    data-socket={participant.socketId}
-                    ref={(element) => {
-                      if (element && participant.stream) {
-                        element.srcObject = participant.stream;
-                      }
-                    }}
-                    autoPlay
-                    playsInline
-                  />
+            {(showChat || showParticipants) && (
+              <aside className={styles.sidePanel}>
+                <div className={styles.panelHeader}>
+                  <div><h2>{showChat ? "In-call messages" : "People"}</h2><p>{showChat ? "Keep the conversation going" : `${videos.length + 1} in this room`}</p></div>
+                  <button type="button" onClick={() => { setShowChat(false); setShowParticipants(false); }} aria-label="Close panel"><CloseRounded /></button>
                 </div>
-              ))
+                {showChat ? (
+                  <>
+                    <div className={styles.chatMessages} ref={chatDisplayRef} aria-live="polite">
+                      {messages.length > 0 ? messages.map((item) => (
+                        <article key={item.id} className={item.senderId === socketId ? styles.messageOwn : styles.messageOther}>
+                          <span>{item.senderId === socketId ? "You" : item.sender}</span><p>{item.data}</p>
+                        </article>
+                      )) : <div className={styles.emptyChat}><ChatBubbleRounded /><p>No messages yet</p><span>Say hello to everyone in the room.</span></div>}
+                    </div>
+                    <form className={styles.chatForm} onSubmit={sendMessage}>
+                      <input value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Write a message…" aria-label="Write a chat message" />
+                      <button type="submit" disabled={!message.trim() || !socketId} aria-label="Send message"><ArrowForwardRounded /></button>
+                    </form>
+                  </>
+                ) : (
+                  <div className={styles.peopleList}>
+                    <div className={styles.peopleGroupLabel}>IN THIS MEETING</div>
+                    <div className={styles.personRow}><span className={styles.personAvatar}>{username.charAt(0).toUpperCase() || "Y"}</span><span>{username || "You"} (you)</span><i>Host</i></div>
+                    {videos.map((participant) => (
+                      <div className={styles.personRow} key={participant.socketId}><span className={styles.personAvatar}>{participant.socketId.charAt(0).toUpperCase()}</span><span>Guest participant</span><i>Here</i></div>
+                    ))}
+                  </div>
+                )}
+              </aside>
             )}
           </div>
-          {mediaError && <p role="alert">{mediaError}</p>}
-        </div>
+          <footer className={styles.meetingFooter}><span>ConnectMeet</span><span>Your conversations stay yours.</span></footer>
+        </section>
       )}
-    </div>
+    </main>
   );
 }

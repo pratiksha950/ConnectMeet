@@ -1,174 +1,95 @@
-import React, { useContext, useState } from "react";
+import { useContext, useState } from "react";
 import {
-  AppBar,
-  Toolbar,
-  Typography,
-  Button,
-  Box,
-  IconButton,
-  Drawer
-} from "@mui/material";
-import MenuIcon from "@mui/icons-material/Menu";
-import { useNavigate } from "react-router-dom";
-import { AuthContext } from "../contexts/AuthContext";
+  AppRegistrationRounded,
+  CloseRounded,
+  DarkModeRounded,
+  HomeRounded,
+  LightModeRounded,
+  LoginRounded,
+  LogoutRounded,
+  MenuRounded,
+  PersonRounded,
+  VideocamRounded,
+} from "@mui/icons-material";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { AuthContext } from "../contexts/authContext.js";
+import { useAppTheme } from "../contexts/useAppTheme.js";
 
 function Navbar() {
-  const navigate = useNavigate();
-  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
   const { isAuthenticated, userData, handleLogout } = useContext(AuthContext);
+  const { theme, toggleTheme } = useAppTheme();
+
+  if (pathname === "/video-meet") return null;
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <AppBar
-      position="static"
-      elevation={0}
-      sx={{
-        background: "#fff",
-        color: "#000",
-        margin: "20px",
-        borderRadius: "20px",
-        border: "2px solid #6C63FF",
-        boxShadow: "0 8px 20px rgba(108, 99, 255, 0.15)",
-      }}
-    >
-      <Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
-        
-      
-        <Box
-          sx={{ display: "flex", alignItems: "center", gap: 1, cursor: "pointer" }}
-          onClick={() => navigate("/")}
-        >
-          
-          <Typography variant="h6" sx={{ fontWeight: "bold" }}>
-            ConnectMeet
-          </Typography>
-        </Box>
+    <header className="site-header">
+      <div className="site-nav">
+        <Link className="brand" to="/" onClick={closeMenu} aria-label="ConnectMeet home">
+          <span className="brand-mark"><VideocamRounded /></span>
+          <span>Connect<span className="brand-accent">Meet</span></span>
+        </Link>
 
-      
-        <Box
-          sx={{
-            display: { xs: "none", md: "flex" },
-            alignItems: "center",
-            gap: 3
-          }}
-        >
+        <nav className="desktop-nav" aria-label="Main navigation">
+          <NavLink to="/" end><HomeRounded />Home</NavLink>
+          <NavLink to="/home"><PersonRounded />Account</NavLink>
+        </nav>
+
+        <div className="nav-actions">
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+          >
+            {theme === "light" ? <DarkModeRounded /> : <LightModeRounded />}
+          </button>
           {isAuthenticated ? (
-            <>
-              <Typography>{userData?.name || userData?.username || "Account"}</Typography>
-              <Button
-                variant="contained"
-                onClick={handleLogout}
-                sx={{
-                  borderRadius: "20px",
-                  textTransform: "none",
-                  background: "linear-gradient(135deg, #6C63FF, #7F53AC)"
-                }}
-              >
-                Logout
-              </Button>
-            </>
+            <button type="button" className="button button-outline nav-logout" onClick={handleLogout}>
+              <LogoutRounded /> Logout
+            </button>
           ) : (
+            <div className="auth-nav-actions">
+              <Link className="button button-quiet" to="/auth"><LoginRounded />Log in</Link>
+              <Link className="button button-primary nav-register" to="/auth?mode=register">
+                <AppRegistrationRounded />Create account
+              </Link>
+            </div>
+          )}
+          <button
+            type="button"
+            className="mobile-menu-toggle"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          >
+            {menuOpen ? <CloseRounded /> : <MenuRounded />}
+          </button>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <nav className="mobile-nav" aria-label="Mobile navigation">
+          <NavLink to="/" end onClick={closeMenu}><HomeRounded />Home</NavLink>
+          <NavLink to="/home" onClick={closeMenu}><PersonRounded />Account & meetings</NavLink>
+          {!isAuthenticated && (
             <>
-              <Typography
-                sx={{ cursor: "pointer" }}
-                onClick={() => navigate("/home")}
-              >
-                Join as Guest
-              </Typography>
-
-              <Typography
-                sx={{ cursor: "pointer" }}
-                onClick={() => navigate("/auth")}
-              >
-                Register
-              </Typography>
-
-              <Button
-                variant="contained"
-                onClick={() => navigate("/auth")}
-                sx={{
-                  borderRadius: "20px",
-                  textTransform: "none",
-                  background: "linear-gradient(135deg, #6C63FF, #7F53AC)"
-                }}
-              >
-                Login
-              </Button>
+              <Link to="/auth" onClick={closeMenu}><LoginRounded />Log in</Link>
+              <Link to="/auth?mode=register" onClick={closeMenu}><AppRegistrationRounded />Create account</Link>
             </>
           )}
-        </Box>
-
-        
-        <IconButton
-          sx={{ display: { xs: "block", md: "none" } }}
-          onClick={() => setOpen(true)}
-        >
-          <MenuIcon />
-        </IconButton>
-
-       
-        <Drawer
-          anchor="right"
-          open={open}
-          onClose={() => setOpen(false)}
-        >
-          <Box
-            sx={{
-              width: 250,
-              padding: 3,
-              display: "flex",
-              flexDirection: "column",
-              gap: 2
-            }}
-          >
-            {isAuthenticated ? (
-              <>
-                <Typography>{userData?.name || userData?.username || "Account"}</Typography>
-                <Button
-                  variant="contained"
-                  onClick={() => { setOpen(false); handleLogout(); }}
-                  sx={{
-                    borderRadius: "20px",
-                    textTransform: "none",
-                    background: "linear-gradient(135deg, #6C63FF, #7F53AC)"
-                  }}
-                >
-                  Logout
-                </Button>
-              </>
-            ) : (
-              <>
-                <Typography
-                  sx={{ cursor: "pointer" }}
-                  onClick={() => { navigate("/home"); setOpen(false); }}
-                >
-                  Join as Guest
-                </Typography>
-
-                <Typography
-                  sx={{ cursor: "pointer" }}
-                  onClick={() => { navigate("/auth"); setOpen(false); }}
-                >
-                  Register
-                </Typography>
-
-                <Button
-                  variant="contained"
-                  onClick={() => { navigate("/auth"); setOpen(false); }}
-                  sx={{
-                    borderRadius: "20px",
-                    textTransform: "none",
-                    background: "linear-gradient(135deg, #6C63FF, #7F53AC)"
-                  }}
-                >
-                  Login
-                </Button>
-              </>
-            )}
-          </Box>
-        </Drawer>
-
-      </Toolbar>
-    </AppBar>
+          {isAuthenticated && (
+            <button type="button" onClick={() => { closeMenu(); handleLogout(); }}>
+              <LogoutRounded />Log out {userData?.name ? `(${userData.name})` : ""}
+            </button>
+          )}
+        </nav>
+      )}
+    </header>
   );
 }
 

@@ -1,6 +1,6 @@
 import { useContext, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { AuthContext } from "../contexts/AuthContext";
+import { AuthContext } from "../contexts/authContext.js";
 
 const withAuth = (WrappedComponent) => {
     const AuthComponent = (props) => {

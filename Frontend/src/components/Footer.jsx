@@ -1,83 +1,39 @@
-import { Link } from "react-router-dom";
-import "../main.css";
+import { VideocamRounded } from "@mui/icons-material";
+import { Link, useLocation } from "react-router-dom";
 
 export default function Footer() {
+  const { pathname } = useLocation();
+  if (pathname === "/video-meet") return null;
+
   return (
-    <footer className="bigFooter">
-
-      <div className="footerTop">
-
-        <div className="footerBrand">
-          <h2>Nexus</h2>
-          <p>
-            Experience seamless, high-quality video calls anytime, anywhere.
-            Built for speed, security, and simplicity.
-          </p>
+    <footer className="site-footer">
+      <div className="footer-main">
+        <div className="footer-brand">
+          <Link className="brand brand-light" to="/">
+            <span className="brand-mark"><VideocamRounded /></span>
+            <span>Connect<span className="brand-accent">Meet</span></span>
+          </Link>
+          <p>Good conversations bring us closer. Meet your people, wherever they are.</p>
         </div>
-
-        <div className="footerGrid">
-
+        <div className="footer-links">
           <div>
-            <h4>Product</h4>
-            <Link to="#">Features</Link>
-            <Link to="#">Security</Link>
-            <Link to="#">Pricing</Link>
-            <Link to="#">Integrations</Link>
+            <h3>Explore</h3>
+            <Link to="/">Home</Link>
+            <Link to="/home">Meetings</Link>
+            <a href="/#features">Features</a>
           </div>
-
           <div>
-            <h4>Company</h4>
-            <Link to="#">About Us</Link>
-            <Link to="#">Careers</Link>
-            <Link to="#">Blog</Link>
-            <Link to="#">Press</Link>
+            <h3>Your account</h3>
+            <Link to="/auth">Log in or register</Link>
+            <Link to="/history">Meeting history</Link>
+            <Link to="/home">Join a meeting</Link>
           </div>
-
-          <div>
-            <h4>Resources</h4>
-            <Link to="#">Help Center</Link>
-            <Link to="#">Community</Link>
-            <Link to="#">Developers</Link>
-            <Link to="#">Status</Link>
-          </div>
-
-          <div>
-            <h4>Legal</h4>
-            <Link to="#">Privacy Policy</Link>
-            <Link to="#">Terms of Service</Link>
-            <Link to="#">Cookies</Link>
-          </div>
-
-        </div>
-
-        <div className="footerSubscribe">
-          <h4>Stay in the loop</h4>
-          <p>Get product updates & tips directly in your inbox.</p>
-
-          <div className="subscribeBox">
-            <input type="email" placeholder="Enter your email" />
-            <button>Subscribe</button>
-          </div>
-
-          <div className="appBadges">
-            <span>📱 App Store</span>
-            <span>🤖 Play Store</span>
-          </div>
-        </div>
-
-      </div>
-
-      <div className="footerDivider"></div>
-
-      <div className="footerBottomBig">
-        <p>© 2026 Nexus. All rights reserved.</p>
-        <div className="bottomLinks">
-          <span>Privacy</span>
-          <span>Terms</span>
-          <span>Cookies</span>
         </div>
       </div>
-
+      <div className="footer-bottom">
+        <span>© {new Date().getFullYear()} ConnectMeet</span>
+        <span>Made for meaningful conversations.</span>
+      </div>
     </footer>
   );
 }
